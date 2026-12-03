@@ -889,9 +889,9 @@ public class SwiftBleManager: NSObject, CBCentralManagerDelegate,
                     if let peripheral = peripherals[ph.uuidAsString()] {
                         connectedPeripherals.append(peripheral)
                     } else {
-                        peripherals[ph.uuidAsString()] = Peripheral(
-                            peripheral: ph
-                        )
+                        let peripheral = Peripheral(peripheral: ph)
+                        peripherals[ph.uuidAsString()] = peripheral
+                        connectedPeripherals.append(peripheral)
                     }
                 }
             }
